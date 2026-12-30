@@ -18,6 +18,7 @@ To give another repository access, see [release-app-onboard-repo.md](release-app
 | Value | SSM parameter (eu-west-2) | Type | Repository secret or variable |
 |-------|---------------------------|------|-------------------------------|
 | App ID | `/shared/github-actions-shared/exported/github/release-app/app-id` | String | variable `RELEASE_APP_ID` |
+| Client ID | `/shared/github-actions-shared/exported/github/release-app/client-id` | String | variable `RELEASE_APP_CLIENT_ID` |
 | Private key (PEM) | `/shared/github-actions-shared/exported/github/release-app/private-key` | SecureString | secret `RELEASE_APP_PRIVATE_KEY` |
 
 GitHub shows the private key once, when you generate it. SSM is the copy of record.
@@ -36,9 +37,9 @@ Do this only if the app is lost. Otherwise rotate the key (below).
    - `Pull requests`: Read and write
    - `Metadata`: Read-only (GitHub sets this)
 6. Set "Where can this app be installed?" to **Only on this account**. Click **Create GitHub App**.
-7. Note the **App ID**. It is a number. It is not the Client ID.
+7. Note the **App ID**. It is a number. Note the **Client ID** too. It starts with `Iv`.
 8. Under "Private keys", click **Generate a private key**. A `.pem` file downloads.
-9. Store both values. See [Store the credentials](#store-the-credentials).
+9. Store the values. See [Store the credentials](#store-the-credentials).
 10. Install the app on each repository. See [release-app-onboard-repo.md](release-app-onboard-repo.md).
 
 ## Store the credentials
@@ -48,10 +49,11 @@ Use AWS credentials that can write SSM parameters in the target account.
 ```bash
 scripts/release-app-credentials.sh store \
   --app-id <app id> \
+  --client-id <client id> \
   --private-key-file ~/Downloads/<key>.pem
 ```
 
-The script asks for confirmation before it overwrites the two parameters. Add `--dry-run` to see the commands without running them.
+The script asks for confirmation before it overwrites the parameters. Add `--dry-run` to see the commands without running them.
 After the script succeeds, delete the downloaded `.pem` file or move it to a password manager.
 
 ## Rotate the private key

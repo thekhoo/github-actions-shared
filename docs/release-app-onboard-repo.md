@@ -13,7 +13,7 @@ The app must exist and its credentials must be in SSM. See [release-app-setup.md
 
 ### 2. Set the secret and the variable
 
-Use AWS credentials that can read the two SSM parameters. Use a `gh` login that can administer the repository.
+Use AWS credentials that can read the SSM parameters. Use a `gh` login that can administer the repository.
 
 ```bash
 scripts/onboard-repo.sh
@@ -29,7 +29,7 @@ To set several repositories at once, or to skip the prompt, run the `sync` comma
 scripts/release-app-credentials.sh sync thekhoo/<repository> thekhoo/<other-repository>
 ```
 
-The script reads the App ID and the private key from SSM. It sets the variable `RELEASE_APP_ID` and the secret `RELEASE_APP_PRIVATE_KEY` on each repository you name. It asks for confirmation first. Add `--dry-run` to see the commands without running them.
+The script reads the App ID, the client ID and the private key from SSM. It sets the variables `RELEASE_APP_ID` and `RELEASE_APP_CLIENT_ID` and the secret `RELEASE_APP_PRIVATE_KEY` on each repository you name. It asks for confirmation first. Add `--dry-run` to see the commands without running them.
 
 ### 3. Add the app to the ruleset bypass list
 
@@ -66,5 +66,5 @@ Run the workflow. The step "Create GitHub App token" must pass. If it fails with
 ## Remove a repository
 
 1. Remove the repository from the app installation (Settings → Applications → Installed GitHub Apps → Configure).
-2. Delete the secret `RELEASE_APP_PRIVATE_KEY` and the variable `RELEASE_APP_ID` from the repository.
+2. Delete the secret `RELEASE_APP_PRIVATE_KEY` and the variables `RELEASE_APP_ID` and `RELEASE_APP_CLIENT_ID` from the repository.
 3. Remove the app from the ruleset bypass list.
