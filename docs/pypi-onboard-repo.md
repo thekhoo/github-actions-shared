@@ -33,7 +33,7 @@ The `pyrail-uk` repository uses this setup. Copy its files in step 5: <https://g
 2. Run `scripts/onboard-repo.sh` from this repository.
 3. Enter the repository name when the script asks.
 
-The script sets the secret `RELEASE_APP_PRIVATE_KEY` and the variable `RELEASE_APP_ID`. For the full steps, see [release-app-onboard-repo.md](release-app-onboard-repo.md).
+The script sets the secret `RELEASE_APP_PRIVATE_KEY` and the variables `RELEASE_APP_ID` and `RELEASE_APP_CLIENT_ID`. For the full steps, see [release-app-onboard-repo.md](release-app-onboard-repo.md).
 
 ### 3. Allow auto-merge
 
