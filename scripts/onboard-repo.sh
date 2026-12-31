@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
 # Onboard a repository to the release GitHub App (thekhoo-actions-writer-agent).
 #
-# Prompts for the repository name, builds its URL, checks that it exists, then
-# reads the App ID, client ID and private key from SSM and sets them on the
-# repository as the variables RELEASE_APP_ID and RELEASE_APP_CLIENT_ID and the
-# secret RELEASE_APP_PRIVATE_KEY.
+# Prompts for the repository name, checks that it exists, then sets the variables
+# RELEASE_APP_ID and RELEASE_APP_CLIENT_ID and the secret RELEASE_APP_PRIVATE_KEY
+# on the repository. The values come from SSM.
 #
 # Usage: onboard-repo.sh [--region REGION] [--dry-run]
 # AWS credentials come from the environment (for example AWS_PROFILE).

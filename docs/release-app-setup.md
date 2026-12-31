@@ -9,7 +9,7 @@ It replaces the default `GITHUB_TOKEN` where that token is too weak. Pull reques
 - The app exists and is private ("Only on this account").
 - It is installed on `thekhoo/pyrail-uk`.
 - `pyrail-uk` has the secret `RELEASE_APP_PRIVATE_KEY`. The app is on the bypass list of the `pyrail-uk` ruleset.
-- The App ID and the private key are stored in SSM. See [Where the credentials live](#where-the-credentials-live).
+- The App ID, the client ID and the private key are stored in SSM. See [Where the credentials live](#where-the-credentials-live).
 
 To give another repository access, see [release-app-onboard-repo.md](release-app-onboard-repo.md).
 
@@ -60,5 +60,5 @@ After the script succeeds, delete the downloaded `.pem` file or move it to a pas
 
 1. On the app page, under "Private keys", click **Generate a private key**.
 2. Run the `store` command above with the new file.
-3. Run the `sync` command for every onboarded repository. See [release-app-onboard-repo.md](release-app-onboard-repo.md#set-the-secret-and-the-variable).
+3. Run the `sync` command for every onboarded repository. See [release-app-onboard-repo.md](release-app-onboard-repo.md#2-set-the-secret-and-the-variables).
 4. On the app page, delete the old key.

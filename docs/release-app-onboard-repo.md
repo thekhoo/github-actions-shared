@@ -11,7 +11,7 @@ The app must exist and its credentials must be in SSM. See [release-app-setup.md
 2. Click **Install App**, then the gear icon next to your account (or **Install** the first time).
 3. Choose **Only select repositories**. Add the repository. Click **Save**.
 
-### 2. Set the secret and the variable
+### 2. Set the secret and the variables
 
 Use AWS credentials that can read the SSM parameters. Use a `gh` login that can administer the repository.
 

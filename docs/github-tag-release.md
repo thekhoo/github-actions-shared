@@ -47,6 +47,8 @@ The workflow needs the App ID (`app-id`) and the App private key (`private-key`)
    | Client ID | `/shared/github-actions-shared/exported/github/release-app/client-id` | variable `RELEASE_APP_CLIENT_ID` |
    | Private key | `/shared/github-actions-shared/exported/github/release-app/private-key` | secret `RELEASE_APP_PRIVATE_KEY` |
 
+   This workflow does not use the client ID. `actions/create-github-app-token@v3` uses it in place of the App ID.
+
    Run `scripts/onboard-repo.sh` from this repository. It prompts for the repository name, reads the values from SSM, and sets them. Use AWS credentials that can read the parameters and a `gh` login that can administer the repository.
 
    Or set them by hand under the repository Settings → Secrets and variables → Actions. The App ID is on the app page. Generate the private key there too, as a `.pem` file. GitHub shows it once.
